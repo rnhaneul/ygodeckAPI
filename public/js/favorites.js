@@ -28,15 +28,19 @@ function render(favorites, container) {
     const divider = document.createElement("br");
     const cardLink = document.createElement("a")
     const img = document.createElement("img");
+    const params = new URLSearchParams({ name: element.name });
 
     cardWrapper.className = "favorite-element";
     cardOptions.className = "element-options";
 
-    img.src = element;
+    console.log(element);
+
+    img.src = element.card_images?.[0]?.image_url;
     img.className = "cardImgs";
 
     cardButton.textContent = "Remove from favorites";
     cardLink.textContent = "View Details";
+    cardLink.href = `/card/details?${params}`;
 
     cardButton.addEventListener("click", () => {
       if (window.confirm("Delete this card from your favorites?")) {

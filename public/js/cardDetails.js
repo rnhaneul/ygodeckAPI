@@ -48,8 +48,9 @@ async function addToFavorite(element) {
     const response = await axios.post("/api/account/favorites",
       { favoriteImage: element }
     );
-
     console.log(response.data);
+
+    alert("Added to favorites!");
   } catch (error) {
     if (error.response?.status === 401) {
       alert("You need to log in to add favorites.");
@@ -75,9 +76,13 @@ function render(card, container, imgSource) {
   addButton.type = "button";
   addButton.textContent = "❤ Add to favorites";
 
-  addButton.addEventListener("click", () => {
-    addToFavorite(imageUrl)
-    alert("Added to favorites!")
+  addButton.addEventListener("click", async () => {
+    try {
+      await addToFavorite(card);
+    } catch (error) {
+      console.error(error)
+    }
+    console.log(card);
   })
 
   addToCollection.appendChild(addButton)
