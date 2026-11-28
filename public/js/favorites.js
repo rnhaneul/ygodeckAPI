@@ -1,5 +1,17 @@
 const favoritesContainer = document.getElementById("favorites-container");
 
+function toggleImage(arr, img, index) {
+  index++;
+
+  if (index >= arr.length) {
+    index = 0;
+  }
+
+  img.src = arr[index].image_url;
+
+  return index;
+}
+
 async function favorites() {
   try {
     const response = await axios.get("/api/account/favorites");
@@ -25,10 +37,13 @@ function render(favorites, container) {
     const cardWrapper = document.createElement("div");
     const cardOptions = document.createElement("div");
     const cardButton = document.createElement("button");
+    const altArtButton = document.createElement("button");
     const divider = document.createElement("br");
+    const divider2 = document.createElement("br");
     const cardLink = document.createElement("a")
     const img = document.createElement("img");
     const params = new URLSearchParams({ name: element.name });
+    let currentArt = 0;
 
     cardWrapper.className = "favorite-element";
     cardOptions.className = "element-options";
@@ -41,6 +56,11 @@ function render(favorites, container) {
     cardButton.textContent = "Remove from favorites";
     cardLink.textContent = "View Details";
     cardLink.href = `/card/details?${params}`;
+    altArtButton.textContent = "Change Art";
+
+    altArtButton.addEventListener("click", () => {
+      currentArt = toggleImage(element.card_images, img, currentArt);
+    })
 
     cardButton.addEventListener("click", () => {
       if (window.confirm("Delete this card from your favorites?")) {
@@ -50,7 +70,11 @@ function render(favorites, container) {
       }
     })
 
-    cardOptions.append(cardButton, divider, cardLink);
+    if (element.card_images.length > 1) {
+      cardOptions.append(cardButton, divider, altArtButton, divider2, cardLink);
+    } else {
+      cardOptions.append(cardButton, divider, cardLink);
+    }
     cardWrapper.append(img, cardOptions);
     container.append(cardWrapper);
   });
