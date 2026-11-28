@@ -42,6 +42,24 @@ async function getCard(name) {
   }
 }
 
+async function addToFavorite(element) {
+
+  try {
+    const response = await axios.post("/api/account/favorites",
+      { favoriteImage: element }
+    );
+
+    console.log(response.data);
+  } catch (error) {
+    if (error.response?.status === 401) {
+      alert("You need to log in to add favorites.");
+      return;
+    }
+
+    console.error("ERROR!!", error);
+  }
+}
+
 function render(card, container, imgSource) {
   const img = document.createElement("img");
   const imageUrl = card.card_images?.[0]?.image_url ?? imgSource;
@@ -52,20 +70,14 @@ function render(card, container, imgSource) {
   const list = document.createElement("ul");
   const addToCollection = document.createElement("li");
   const addButton = document.createElement("button");
+
+  addButton.className = "favorite-button";
   addButton.type = "button";
-  addButton.textContent = "+ Add to favorites";
+  addButton.textContent = "❤ Add to favorites";
 
-  addButton.addEventListener("click", async () => {
-    try {
-      const response = await axios.post("/api/account/favorites",
-        { favoriteImage: imageUrl }
-      );
-      console.log(response.data);
-    } catch (error) {
-      console.error("ERROR!!!!!", error);
-    }
-
-    console.log("Added to favorites");
+  addButton.addEventListener("click", () => {
+    addToFavorite(imageUrl)
+    alert("Added to favorites!")
   })
 
   addToCollection.appendChild(addButton)

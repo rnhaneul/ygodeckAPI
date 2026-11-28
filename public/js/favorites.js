@@ -14,7 +14,6 @@ async function favorites() {
 async function deleteFavorite(element, cardWrapper) {
   try {
     const deleteRequest = await axios.delete("/api/account/favorites", { data: { favoriteImage: element } });
-
     cardWrapper.remove();
   } catch (error) {
     console.error("Error!?", error)
