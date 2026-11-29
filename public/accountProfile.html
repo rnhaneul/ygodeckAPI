@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Account | YGO API</title>
+  <title>My Profile | YGO API</title>
   <link rel="stylesheet" href="/styles/styles.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.20.0/axios.min.js"></script>
 </head>
@@ -18,35 +18,55 @@
     </div>
 
     <div class="nav-actions">
-      <!-- <span id="welcomeText"></span> -->
       <a href="/account">
         <button class="nav-button nav-account" id="my-account-btn" type="button">My Account</button>
       </a>
       <button class="nav-button nav-logout" id="logoutBtn" type="button">Logout</button>
     </div>
   </nav>
-  <main class="my-account-container">
 
-    <div class="sidebar-container">
+  <main class="my-account-container">
+    <aside class="sidebar-container">
       <div class="sidebar">
         <h3>Account Menu</h3>
         <dl class="sidebar-options">
           <dt><a href="/account">Home</a></dt>
-          <dt><a href="/account/profile">My Profile</a></dt>
+          <dt><a href="/account/profile" aria-current="page">My Profile</a></dt>
           <dt><a href="/account/favorites">Favorites</a></dt>
           <dt><a href="/account/settings">Settings</a></dt>
         </dl>
       </div>
-    </div>
+    </aside>
 
-    <div class="menu-container">
-      <h2>Profile</h2>
-    </div>
+    <section class="menu-container" aria-labelledby="profile-title">
+      <h2 id="profile-title">My profile</h2>
+      <section class="account-panel">
+        <h3>Personal information</h3>
+        <p>Profile editing is a placeholder for now. These fields will be connected to your account later.</p>
+        <div class="account-placeholder-field">
+          <label for="profile-username">Username</label>
+          <input id="profile-username" type="text" placeholder="Your username" disabled />
+        </div>
+        <div class="account-placeholder-field">
+          <label for="profile-email">Email address</label>
+          <input id="profile-email" type="email" placeholder="Add an email address" disabled />
+        </div>
+        <div class="account-placeholder-field">
+          <label for="profile-display-name">Display name</label>
+          <input id="profile-display-name" type="text" placeholder="How you want to be known" disabled />
+        </div>
+        <div class="account-placeholder-field">
+          <label for="profile-bio">About me</label>
+          <textarea id="profile-bio" placeholder="A short bio will go here" disabled></textarea>
+        </div>
+        <p class="account-placeholder-note">Profile changes are not available yet.</p>
+      </section>
+    </section>
   </main>
+
   <footer class="footer">
     <p>© 2026 rnhaneul</p>
   </footer>
-  <script src="/js/accountLogic.js"></script>
   <script src="/js/authUI.js"></script>
 </body>
 
