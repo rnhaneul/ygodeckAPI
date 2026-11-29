@@ -588,7 +588,6 @@ input:focus-visible {
 
 /* =========================
    HOVER EFFECTS
-   Keep hover-only effects off touch-first devices.
 ========================= */
 @media (hover: hover) {
   .random-card-button:hover {
@@ -893,8 +892,7 @@ input:focus-visible {
   background: var(--panel);
 }
 
-/* Preserve the trading-card image's square corners and natural proportions. */
-.favorite-element > img.cardImgs {
+.favorite-element>img.cardImgs {
   display: block;
   width: auto;
   max-width: 100%;
@@ -965,6 +963,7 @@ input:focus-visible {
 }
 
 @media (max-width: 480px) {
+
   .account-content-grid,
   .account-fields {
     grid-template-columns: 1fr;
