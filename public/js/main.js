@@ -159,10 +159,18 @@ function updatePaginationButtons() {
   const pageButtons = document.querySelectorAll(".page-btn");
   const totalPages = getTotalPages();
 
-  pageButtons.forEach((btn, index) => {
-    const pageNumber = index + 1;
-    btn.classList.toggle("active", pageNumber === currentPage);
-    btn.disabled = pageNumber > totalPages;
+  pageButtons.forEach((button) => {
+    // Buttons may skip page numbers around an ellipsis, so their DOM index is
+    // not the page number. Use their displayed number for selection/state.
+    const pageNumber = Number(button.textContent);
+    const isCurrentPage = pageNumber === currentPage;
+
+    button.classList.toggle("active", isCurrentPage);
+    button.toggleAttribute("aria-current", isCurrentPage);
+    if (isCurrentPage) {
+      button.setAttribute("aria-current", "page");
+    }
+    button.disabled = pageNumber < 1 || pageNumber > totalPages;
   });
 
   prevButton.disabled = currentPage === 1;
