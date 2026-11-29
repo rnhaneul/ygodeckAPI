@@ -18,34 +18,65 @@
     </div>
 
     <div class="nav-actions">
-      <!-- <span id="welcomeText"></span> -->
       <a href="/account">
         <button class="nav-button nav-account" id="my-account-btn" type="button">My Account</button>
       </a>
       <button class="nav-button nav-logout" id="logoutBtn" type="button">Logout</button>
     </div>
   </nav>
-  <main class="my-account-container">
 
-    <div class="sidebar-container">
+  <main class="my-account-container">
+    <aside class="sidebar-container">
       <div class="sidebar">
         <h3>Account Menu</h3>
         <dl class="sidebar-options">
-          <dt><a href="/account">Home</a></dt>
+          <dt><a href="/account" aria-current="page">Home</a></dt>
           <dt><a href="/account/profile">My Profile</a></dt>
           <dt><a href="/account/favorites">Favorites</a></dt>
           <dt><a href="/account/settings">Settings</a></dt>
         </dl>
       </div>
-    </div>
-    <div class="menu-container">
-      <h2>Home</h2>
-    </div>
+    </aside>
+
+    <section class="menu-container" aria-labelledby="account-title">
+      <h2 id="account-title">Account home</h2>
+      <div class="account-content-grid">
+        <section class="account-panel">
+          <h3>Account overview</h3>
+          <p>Here is a quick look at your account information.</p>
+          <dl class="account-fields">
+            <div class="account-field">
+              <dt>Username</dt>
+              <dd class="account-placeholder">Your username</dd>
+            </div>
+            <div class="account-field">
+              <dt>Email</dt>
+              <dd class="account-placeholder">Not provided</dd>
+            </div>
+            <div class="account-field">
+              <dt>Member since</dt>
+              <dd class="account-placeholder">Coming soon</dd>
+            </div>
+            <div class="account-field">
+              <dt>Favorite cards</dt>
+              <dd class="account-placeholder">View your favorites</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="account-panel">
+          <h3>Getting started</h3>
+          <p>Use your profile and settings pages to manage your account details and preferences.</p>
+          <p><a href="/account/profile">Review your profile</a></p>
+          <p><a href="/account/favorites">Browse your favorite cards</a></p>
+        </section>
+      </div>
+    </section>
   </main>
+
   <footer class="footer">
     <p>© 2026 rnhaneul</p>
   </footer>
-  <script src="/js/accountLogic.js"></script>
   <script src="/js/authUI.js"></script>
 </body>
 
