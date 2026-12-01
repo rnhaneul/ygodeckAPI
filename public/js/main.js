@@ -25,7 +25,7 @@ async function addToFavorite(element) {
     const response = await axios.post("/api/account/favorites",
       { favoriteImage: element }
     );
-    console.log(response.data);
+    // console.log(response.data);
 
     alert("Added to favorites!");
   } catch (error) {
@@ -92,12 +92,22 @@ function renderCurrentPage() {
         button.className = "favorite-button";
         button.textContent = "❤ Add to favorites";
         button.addEventListener("click", async () => {
+          const response = await axios.get("/api/account/favorites");
+          const favsArray = response.data.currentUser.favorites;
+          const alreadyInFavorites = favsArray.some(el => el.name === card.name);
           try {
+            if (alreadyInFavorites) {
+              console.log("Already have this in your collection");
+              alert("Card is already in your collection.")
+              return;
+            }
             await addToFavorite(card);
           } catch (error) {
-            console.error(error)
+            if (error.response?.status === 401) {
+              alert("You need to log in to add favorites.");
+              return;
+            }
           }
-          console.log(card);
         })
 
         item.append(button)
