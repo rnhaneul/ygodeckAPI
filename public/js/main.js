@@ -19,6 +19,25 @@ let sessionCards = [];
 let paginationLimit;
 let currentPage = 1;
 
+async function addToFavorite(element) {
+
+  try {
+    const response = await axios.post("/api/account/favorites",
+      { favoriteImage: element }
+    );
+    console.log(response.data);
+
+    alert("Added to favorites!");
+  } catch (error) {
+    if (error.response?.status === 401) {
+      alert("You need to log in to add favorites.");
+      return;
+    }
+
+    console.error("ERROR!!", error);
+  }
+}
+
 /*
   Functions for pagination and generating image containers with images
 */
@@ -66,14 +85,32 @@ function renderCurrentPage() {
     function makeItem(label, value) {
       const item = document.createElement("li");
       const boldLabel = document.createElement("strong");
+      const button = document.createElement("button");
 
-      boldLabel.textContent = `${label}:`;
-      item.append(boldLabel, ` ${value ?? "N/A"}`);
+      if (label === "fav") {
+        button.type = "button";
+        button.className = "favorite-button";
+        button.textContent = "❤ Add to favorites";
+        button.addEventListener("click", async () => {
+          try {
+            await addToFavorite(card);
+          } catch (error) {
+            console.error(error)
+          }
+          console.log(card);
+        })
+
+        item.append(button)
+      } else {
+        boldLabel.textContent = `${label}:`;
+        item.append(boldLabel, ` ${value ?? "N/A"}`);
+      }
 
       return item;
     }
 
     list.append(
+      makeItem("fav"),
       makeItem("NAME", card.name || "N/A"),
       makeItem("ATK", card.atk),
       makeItem("DEF", card.def),

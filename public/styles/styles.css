@@ -217,7 +217,7 @@ input:focus-visible {
   color: var(--soft-text);
 }
 
-#cardFullDetails .favorite-button {
+.favorite-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -229,7 +229,7 @@ input:focus-visible {
   background: var(--accent);
   color: var(--text);
   font: inherit;
-  font-weight: 700;
+  /* font-weight: 700; */
   line-height: 1.25;
   text-align: center;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
@@ -237,13 +237,13 @@ input:focus-visible {
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-#cardFullDetails .favorite-button:hover {
+.favorite-button:hover {
   background: var(--accent-hover);
   color: var(--text);
   transform: translateY(-1px);
 }
 
-#cardFullDetails .favorite-button:focus-visible {
+.favorite-button:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
