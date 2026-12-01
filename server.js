@@ -62,6 +62,13 @@ app.get("/account", isAuthenticated, (req, res) => {
   res.sendFile(path.join(__dirname, "public", "accountHome.html"));
 });
 
+app.get("/api/account/profile", isAuthenticated, async (req, res) => {
+  const db = await connectToDatabase();
+  const userCollection = db.collection("users");
+  const currentUser = await userCollection.findOne({ username: req.session.user });
+  return res.json({ currentUser })
+})
+
 app.get("/account/favorites", isAuthenticated, (req, res) => {
   res.sendFile(path.join(__dirname, "public", "accountFavorites.html"));
 });
