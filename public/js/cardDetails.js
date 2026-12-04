@@ -78,6 +78,15 @@ function render(card, container, imgSource) {
 
   addButton.addEventListener("click", async () => {
     try {
+      const response = await axios.get("/api/account/favorites");
+      const favsArray = response.data.currentUser.favorites;
+      const alreadyInFavorites = favsArray.some(el => el.name === card.name);
+
+      if (alreadyInFavorites) {
+        alert("Card is already in your collection.")
+        return;
+      }
+
       await addToFavorite(card);
     } catch (error) {
       console.error(error)
